@@ -18,7 +18,7 @@ router.post("/", authenticateToken, async (req, res) => {
   } catch (err) {
     if (!trip_id || !booking_date) {
   return res.status(400).json({ error: "Missing data" });
-}
+    }else{return res.status(403).json({ error: "Please login first to book a trip" }) }
       console.error("BOOKING ERROR:", err);
 
     res.status(500).json({ error: err.message });
